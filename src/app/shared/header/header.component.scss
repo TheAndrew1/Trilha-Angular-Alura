@@ -1,0 +1,19 @@
+.app-header {
+    .spacer {
+        flex: 1 1 auto;
+    }
+
+    .mat-toolbar {
+        background-color: black;
+        padding: 0 256px;
+    }
+
+    button {
+        color: white !important;
+        margin: 0 16px;
+    }
+
+    .mat-mdc-outlined-button:not(:disabled) {
+        border-color: white;
+    }
+}
