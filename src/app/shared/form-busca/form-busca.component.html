@@ -1,12 +1,12 @@
 <app-card variant="secondary">
-    <form class="form-busca">
+    <form [formGroup]="formBuscaService.formBusca" class="form-busca">
         <div class="flex-container">
-            <mat-button-toggle-group value="IDA E VOLTA" aria-label="Tipo de passagem">
-                <mat-button-toggle checked>
+            <mat-button-toggle-group value="IDA E VOLTA" aria-label="Tipo de passagem" formControlName="somenteIda">
+                <mat-button-toggle [value]="false" [checked]="!formBuscaService.formBusca.get('somenteIda')?.value">
                     IDA E VOLTA
                 </mat-button-toggle>
-                <mat-button-toggle>
-                SOMENTE IDA
+                <mat-button-toggle [value]="true" [checked]="formBuscaService.formBusca.get('somenteIda')?.value">
+                    SOMENTE IDA
                 </mat-button-toggle>
             </mat-button-toggle-group>
             <mat-chip-listbox (click)="openDialog()" aria-label="Seleção de passagem">
@@ -36,12 +36,14 @@
                 <mat-datepicker-toggle matIconSuffix [for]="ida"></mat-datepicker-toggle>
                 <mat-datepicker #ida></mat-datepicker>
             </mat-form-field>
-            <mat-form-field class="input-container" appearance="outline">
-                <mat-label>Data de volta</mat-label>
-                <input matInput [matDatepicker]="volta">
-                <mat-datepicker-toggle matIconSuffix [for]="volta"></mat-datepicker-toggle>
-                <mat-datepicker #volta></mat-datepicker>
-            </mat-form-field>
+            @if(!formBuscaService.formBusca.get("somenteIda")?.value) {
+                <mat-form-field class="input-container" appearance="outline">
+                    <mat-label>Data de volta</mat-label>
+                    <input matInput [matDatepicker]="volta">
+                    <mat-datepicker-toggle matIconSuffix [for]="volta"></mat-datepicker-toggle>
+                    <mat-datepicker #volta></mat-datepicker>
+                </mat-form-field>
+            }
              <button mat-flat-button color="primary">BUSCAR</button>
         </div>
     </form>
