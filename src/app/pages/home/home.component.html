@@ -12,9 +12,9 @@
     </div>
     <h2>Depoimentos</h2>
     <div class="card-wrapper">
-        <app-card-depoimento></app-card-depoimento>
-        <app-card-depoimento></app-card-depoimento>
-        <app-card-depoimento></app-card-depoimento>
+        @for(item of depoimentos; track $index) {
+            <app-card-depoimento [depoimento]="item"></app-card-depoimento>
+        }
     </div>
 </app-container>
 <app-footer></app-footer>

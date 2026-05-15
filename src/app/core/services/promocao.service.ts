@@ -7,7 +7,7 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root'
 })
 export class PromocaoService {
-  httpClient = inject(HttpClient);
+  private httpClient = inject(HttpClient);
 
   private apiUrl: string = environment.apiUrl;
 

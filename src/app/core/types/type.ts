@@ -10,3 +10,10 @@ export interface UnidadeFederativa {
     nome: string;
     uf: string;
 }
+
+export interface Depoimento {
+    id: number;
+    autor: string;
+    texto: string;
+    avatar: string;
+}
