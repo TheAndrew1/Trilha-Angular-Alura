@@ -10,7 +10,13 @@ export class FormBuscaService {
 
   constructor() {
     this.formBusca = new FormGroup({
-      somenteIda: new FormControl(false)
+      somenteIda: new FormControl(false),
+      partida: new FormControl(""),
+      chegada: new FormControl("")
     });
+  }
+
+  getControl(name: string) {
+    return this.formBusca.get(name) as FormControl;
   }
 }
