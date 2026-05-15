@@ -3,35 +3,51 @@
     <div mat-dialog-content>
         <div class="selecao-idade">
             <ul>
-                <li>Adultos</li>
+                <li><strong>Adultos</strong></li>
                 <li>(Acima de 12 anos)</li>
                 <li>
-                    <button class="decremento" mat-mini-fab color="secondary">
-                        <img src="assets/icones/do_not_disturb_on.png" alt="Operador subtração">
-                    </button>
+                    <app-botao-controle operacao="decrementar"></app-botao-controle>
                     <span>1</span>
-                    <button class="incremento" mat-mini-fab color="secondary">
-                        <img src="assets/icones/add_circle.png" alt="Operador adição">
-                    </button>
+                    <app-botao-controle operacao="incrementar"></app-botao-controle>
+                </li>
+            </ul>
+            <ul>
+                <li><strong>Crianças</strong></li>
+                <li>(Entre 2 e 11 anos)</li>
+                <li>
+                    <app-botao-controle operacao="decrementar"></app-botao-controle>
+                    <span>1</span>
+                    <app-botao-controle operacao="incrementar"></app-botao-controle>
+                </li>
+            </ul>
+            <ul>
+                <li><strong>Bebês</strong></li>
+                <li>(Até 2 anos)</li>
+                <li>
+                    <app-botao-controle operacao="decrementar"></app-botao-controle>
+                    <span>1</span>
+                    <app-botao-controle operacao="incrementar"></app-botao-controle>
                 </li>
             </ul>
         </div>
     </div>
-    <mat-chip-listbox aria-label="Seleção de passagem">
-        <mat-chip-option value="Econômica"
-                         [selected]="formBuscaService.formBusca.get('tipo')?.value == 'Econômica'"
-                         (selectionChange)="formBuscaService.alterarValor($event, 'Econômica')"
-        >
-            Econômica
-        </mat-chip-option>
-        <mat-chip-option value="Executiva"
-                         [selected]="formBuscaService.formBusca.get('tipo')?.value == 'Executiva'"
-                         (selectionChange)="formBuscaService.alterarValor($event, 'Executiva')"
-        >
-            Executiva
-        </mat-chip-option>
-    </mat-chip-listbox>
-    <div mat-dialog-actions>
-      <button mat-button mat-dialog-close>Close</button>
+    <div class="selecao-categoria">
+        <mat-chip-listbox aria-label="Seleção de passagem">
+            <mat-chip-option value="Econômica"
+                            [selected]="formBuscaService.formBusca.get('tipo')?.value == 'Econômica'"
+                            (selectionChange)="formBuscaService.alterarValor($event, 'Econômica')"
+            >
+                Econômica
+            </mat-chip-option>
+            <mat-chip-option value="Executiva"
+                            [selected]="formBuscaService.formBusca.get('tipo')?.value == 'Executiva'"
+                            (selectionChange)="formBuscaService.alterarValor($event, 'Executiva')"
+            >
+                Executiva
+            </mat-chip-option>
+        </mat-chip-listbox>
+    </div>
+    <div class="modal-actions" mat-dialog-actions>
+      <button mat-button mat-dialog-close>Buscar</button>
     </div>
 </section>

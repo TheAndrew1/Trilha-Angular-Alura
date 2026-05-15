@@ -17,7 +17,10 @@ export class FormBuscaService {
       somenteIda: new FormControl(false),
       partida: new FormControl(""),
       chegada: new FormControl(""),
-      tipo: new FormControl("Econômica")
+      tipo: new FormControl("Econômica"),
+      adultos: new FormControl(1),
+      criancas: new FormControl(0),
+      bebes: new FormControl(0),
     });
   }
 
