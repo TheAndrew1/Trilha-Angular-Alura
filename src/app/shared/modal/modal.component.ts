@@ -8,8 +8,4 @@ import { FormBuscaService } from '../../core/services/form-busca.service';
 })
 export class ModalComponent {
   formBuscaService = inject(FormBuscaService);
-
-  console() {
-    console.log(this.formBuscaService.formBusca.value);
-  }
 }

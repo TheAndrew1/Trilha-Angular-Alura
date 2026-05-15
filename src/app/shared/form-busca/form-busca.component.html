@@ -1,5 +1,5 @@
 <app-card variant="secondary">
-    <form [formGroup]="formBuscaService.formBusca" class="form-busca">
+    <form class="form-busca" [formGroup]="formBuscaService.formBusca" (ngSubmit)="buscar()">
         <div class="flex-container">
             <mat-button-toggle-group value="IDA E VOLTA" aria-label="Tipo de passagem" formControlName="somenteIda">
                 <mat-button-toggle [value]="false" [checked]="!formBuscaService.formBusca.get('somenteIda')?.value">

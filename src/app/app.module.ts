@@ -30,6 +30,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { DropdownUfComponent } from './shared/form-busca/dropdown-uf/dropdown-uf.component';
 import { BotaoControleComponent } from './shared/botao-controle/botao-controle.component';
+import { SeletorPassageiroComponent } from './shared/seletor-passageiro/seletor-passageiro.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +46,8 @@ import { BotaoControleComponent } from './shared/botao-controle/botao-controle.c
     FormBuscaComponent,
     ModalComponent,
     DropdownUfComponent,
-    BotaoControleComponent
+    BotaoControleComponent,
+    SeletorPassageiroComponent
   ],
   imports: [
     BrowserModule,
