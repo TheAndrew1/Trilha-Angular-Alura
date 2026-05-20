@@ -31,6 +31,8 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { DropdownUfComponent } from './shared/form-busca/dropdown-uf/dropdown-uf.component';
 import { BotaoControleComponent } from './shared/botao-controle/botao-controle.component';
 import { SeletorPassageiroComponent } from './shared/seletor-passageiro/seletor-passageiro.component';
+import { LoginComponent } from './pages/login/login.component';
+import { A11yModule } from "@angular/cdk/a11y";
 
 @NgModule({
   declarations: [
@@ -47,7 +49,8 @@ import { SeletorPassageiroComponent } from './shared/seletor-passageiro/seletor-
     ModalComponent,
     DropdownUfComponent,
     BotaoControleComponent,
-    SeletorPassageiroComponent
+    SeletorPassageiroComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
@@ -65,8 +68,9 @@ import { SeletorPassageiroComponent } from './shared/seletor-passageiro/seletor-
     MatDialogModule,
     HttpClientModule,
     ReactiveFormsModule,
-    MatAutocompleteModule
-  ],
+    MatAutocompleteModule,
+    A11yModule
+],
   providers: [
     provideAnimationsAsync()
   ],
