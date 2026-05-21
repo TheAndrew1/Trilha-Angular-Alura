@@ -2,6 +2,7 @@ import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { UnidadeFederativa } from '../../core/types/type';
 import { FormularioService } from '../../core/services/formulario.service';
+import { FormValidations } from '../form-validation';
 
 @Component({
   selector: 'app-form-base',
@@ -29,8 +30,8 @@ export class FormBaseComponent {
       genero: ['outro'],
       telefone: [null, Validators.required],
       estado: this.estadoControl,
-      confirmarEmail: [null, [Validators.required, Validators.email]],
-      confirmarSenha: [null, [Validators.required, Validators.minLength(3)]],
+      confirmarEmail: [null, [Validators.required, Validators.email, FormValidations.equalTo("email")]],
+      confirmarSenha: [null, [Validators.required, Validators.minLength(3), FormValidations.equalTo("senha")]],
       aceitarTermos: [null, [Validators.requiredTrue]]
     });
 
