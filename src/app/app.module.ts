@@ -28,11 +28,14 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { DropdownUfComponent } from './shared/form-busca/dropdown-uf/dropdown-uf.component';
+import { DropdownUfComponent } from './shared/dropdown-uf/dropdown-uf.component';
 import { BotaoControleComponent } from './shared/botao-controle/botao-controle.component';
 import { SeletorPassageiroComponent } from './shared/seletor-passageiro/seletor-passageiro.component';
 import { LoginComponent } from './pages/login/login.component';
-import { A11yModule } from "@angular/cdk/a11y";
+import { FormBaseComponent } from './shared/form-base/form-base.component';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
   declarations: [
@@ -50,7 +53,9 @@ import { A11yModule } from "@angular/cdk/a11y";
     DropdownUfComponent,
     BotaoControleComponent,
     SeletorPassageiroComponent,
-    LoginComponent
+    LoginComponent,
+    FormBaseComponent,
+    ContainerComponent
   ],
   imports: [
     BrowserModule,
@@ -69,7 +74,12 @@ import { A11yModule } from "@angular/cdk/a11y";
     HttpClientModule,
     ReactiveFormsModule,
     MatAutocompleteModule,
-    A11yModule
+    MatRadioModule,
+    MatDividerModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    MatDividerModule,
+    MatCheckboxModule
 ],
   providers: [
     provideAnimationsAsync()

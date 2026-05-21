@@ -1,6 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
-import { UnidadeFederativaService } from '../../../core/services/unidade-federativa.service';
-import { UnidadeFederativa } from '../../../core/types/type';
+import { UnidadeFederativaService } from '../../core/services/unidade-federativa.service';
+import { UnidadeFederativa } from '../../core/types/type';
 import { map, Observable, startWith } from 'rxjs';
 import { FormControl } from '@angular/forms';
 
@@ -13,6 +13,7 @@ export class DropdownUfComponent {
   ufService = inject(UnidadeFederativaService);
 
   @Input() label!: string;
+  @Input() placeholder!: string;
   @Input() iconPrefix!: string;
   @Input() control!: FormControl;
 

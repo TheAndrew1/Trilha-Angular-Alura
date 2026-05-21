@@ -1,7 +1,9 @@
 <mat-form-field class="input-container" appearance="outline">
     <mat-label>{{ label }}</mat-label>
-    <mat-icon matPrefix>{{ iconPrefix }}</mat-icon>
-    <input matInput [matAutocomplete]="auto" [formControl]="control">
+    @if(iconPrefix) {
+      <mat-icon matPrefix>{{ iconPrefix }}</mat-icon>
+    }
+    <input matInput [matAutocomplete]="auto" [formControl]="control" [placeholder]="placeholder">
     <mat-icon matSuffix>search</mat-icon>
     <mat-autocomplete #auto="matAutocomplete">
       <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
