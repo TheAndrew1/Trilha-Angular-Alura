@@ -1,6 +1,7 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { UnidadeFederativa } from '../../core/types/type';
+import { FormularioService } from '../../core/services/formulario.service';
 
 @Component({
   selector: 'app-form-base',
@@ -8,7 +9,8 @@ import { UnidadeFederativa } from '../../core/types/type';
   styleUrl: './form-base.component.scss'
 })
 export class FormBaseComponent {
-  private formBuilder = inject(FormBuilder)
+  private formBuilder = inject(FormBuilder);
+  private formularioService = inject(FormularioService);
 
   @Input() perfilComponent!: boolean;
   @Output() acaoClique: EventEmitter<any> = new EventEmitter<any>();
@@ -31,6 +33,8 @@ export class FormBaseComponent {
       confirmarSenha: [null, [Validators.required, Validators.minLength(3)]],
       aceitarTermos: [null, [Validators.requiredTrue]]
     });
+
+    this.formularioService.setCadastro(this.cadastroForm);
   }
 
   executarAcao() {

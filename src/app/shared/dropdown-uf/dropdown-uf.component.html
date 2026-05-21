@@ -5,9 +5,9 @@
     }
     <input matInput [matAutocomplete]="auto" [formControl]="control" [placeholder]="placeholder">
     <mat-icon matSuffix>search</mat-icon>
-    <mat-autocomplete #auto="matAutocomplete">
+    <mat-autocomplete [displayWith]="displayFn" #auto="matAutocomplete">
       <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
-        {{option}}
+        {{option.nome}}
       </mat-option>
     </mat-autocomplete>
 </mat-form-field>

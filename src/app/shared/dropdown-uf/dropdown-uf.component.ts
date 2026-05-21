@@ -18,7 +18,7 @@ export class DropdownUfComponent {
   @Input() control!: FormControl;
 
   ufs: UnidadeFederativa[] = [];
-  filteredOptions!: Observable<string[]>;
+  filteredOptions!: Observable<UnidadeFederativa[]>;
 
   ngOnInit() {
     this.ufService.listar().subscribe(result => this.ufs = result);
@@ -28,9 +28,14 @@ export class DropdownUfComponent {
     );
   }
 
-  private _filter(value: string): string[] {
-    const filterValue = value.toLowerCase();
+  private _filter(value: string | UnidadeFederativa): UnidadeFederativa[] {
+    let nomeUf = typeof value === "string" ? value : value.nome
+    const filterValue = nomeUf.toLowerCase();
 
-    return this.ufs.filter(option => option.nome.toLowerCase().includes(filterValue)).map(uf => uf.nome);
+    return this.ufs.filter(option => option.nome.toLowerCase().includes(filterValue));
+  }
+
+  displayFn(estado: UnidadeFederativa) {
+    return estado && estado.nome ? estado.nome : "";
   }
 }
