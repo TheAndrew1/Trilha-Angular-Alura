@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { UnidadeFederativa } from '../../core/types/type';
 
@@ -9,6 +9,9 @@ import { UnidadeFederativa } from '../../core/types/type';
 })
 export class FormBaseComponent {
   private formBuilder = inject(FormBuilder)
+
+  @Input() perfilComponent!: boolean;
+  @Output() acaoClique: EventEmitter<any> = new EventEmitter<any>();
 
   cadastroForm!: FormGroup;
   estadoControl = new FormControl<UnidadeFederativa | null>(null, Validators.required);
@@ -28,5 +31,9 @@ export class FormBaseComponent {
       confirmarSenha: [null, [Validators.required, Validators.minLength(3)]],
       aceitarTermos: [null, [Validators.requiredTrue]]
     });
+  }
+
+  executarAcao() {
+    this.acaoClique.emit();
   }
 }

@@ -5,6 +5,7 @@
         Crie sua conta
       </mat-card-title>
       <section>
+      @if(perfilComponent) {
         <div class="acoesPerfil">
           <h2>Dados pessoais</h2>
           <button mat-stroked-button color="primary">
@@ -12,6 +13,7 @@
             DESLOGAR
           </button>
         </div>
+      }
       </section>
       <mat-card-content>
         <div class="grid-container">
@@ -69,10 +71,12 @@
           </div>
         </div>
       </mat-card-content>
-      <mat-divider></mat-divider>
-      <div class="acessoPerfil">
-        <h2>Dados de acesso</h2>
-      </div>
+      @if(perfilComponent) {
+        <mat-divider></mat-divider>
+        <div class="acessoPerfil">
+          <h2>Dados de acesso</h2>
+        </div>
+      }
       <mat-card-content>
         <div class="grid-container">
           <div class="grid-item">
@@ -103,15 +107,16 @@
             </mat-form-field>
           </div>
         </div>
-        <mat-pseudo-checkbox formControlName="aceitarTermos" color="primary" class="full-width">Li e aceito os termos e condições deste cadastro *</mat-pseudo-checkbox>
+        <mat-checkbox formControlName="aceitarTermos" color="primary" class="full-width">Li e aceito os termos e condições deste cadastro *</mat-checkbox>
         <mat-error *ngIf="cadastroForm.get('aceitarTermos')?.invalid && cadastroForm.get('aceitarTermos')?.dirty">
           Você precisa aceitar os termos e condições para efetuar o cadastro
         </mat-error>
       </mat-card-content>
       <mat-card-actions class="full-width">
         <button mat-flat-button
-          [disabled]="cadastroForm.invalid"
           color="primary"
+          [disabled]="cadastroForm.invalid"
+          (click)="executarAcao()"
         >CADASTRAR
         </button>
       </mat-card-actions>
