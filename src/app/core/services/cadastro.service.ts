@@ -15,17 +15,11 @@ export class CadastroService {
     return this.httpClient.post<PessoaUsuaria>(`${this.apiUrl}/auth/cadastro`, usuario);
   }
 
-  buscarCadastro(token: string) {
-    const headers = new HttpHeaders({
-      "Authorization": `Bearer ${token}`
-    });
-    return this.httpClient.get<PessoaUsuaria>(`${this.apiUrl}/auth/perfil`, { headers });
+  buscarCadastro() {
+    return this.httpClient.get<PessoaUsuaria>(`${this.apiUrl}/auth/perfil`);
   }
 
-  editarCadastro(pessoaUsuaria: PessoaUsuaria, token: string) {
-    const headers = new HttpHeaders({
-      "Authorization": `Bearer ${token}`
-    });
-    return this.httpClient.patch<PessoaUsuaria>(`${this.apiUrl}/auth/perfil`, pessoaUsuaria, { headers });
+  editarCadastro(pessoaUsuaria: PessoaUsuaria) {
+    return this.httpClient.patch<PessoaUsuaria>(`${this.apiUrl}/auth/perfil`, pessoaUsuaria);
   }
 }
