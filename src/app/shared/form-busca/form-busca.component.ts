@@ -12,6 +12,8 @@ export class FormBuscaComponent {
   @Output() realizarBusca = new EventEmitter();
 
   buscar() {
-    this.realizarBusca.emit(this.formBuscaService.formBusca.value);
+    if(this.formBuscaService.formEstaValido) {
+      this.realizarBusca.emit(this.formBuscaService.obterDadosDeBusca());
+    }
   }
 }

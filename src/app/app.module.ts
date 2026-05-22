@@ -40,6 +40,8 @@ import { CadastroComponent } from './pages/cadastro/cadastro.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { autenticacaoInterceptor } from './core/interceptors/autenticacao.interceptor';
 import { BuscaComponent } from './pages/busca/busca.component';
+import { PassagemComponent } from './shared/passagem/passagem.component';
+import { FiltrosComplementaresComponent } from './shared/form-busca/filtros-complementares/filtros-complementares.component';
 
 @NgModule({
   declarations: [
@@ -62,7 +64,9 @@ import { BuscaComponent } from './pages/busca/busca.component';
     ContainerComponent,
     CadastroComponent,
     PerfilComponent,
-    BuscaComponent
+    BuscaComponent,
+    PassagemComponent,
+    FiltrosComplementaresComponent
   ],
   imports: [
     BrowserModule,

@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { PassagensService } from '../../core/services/passagens.service';
+import { Passagem } from '../../core/types/type';
+import { FormBuscaService } from '../../core/services/form-busca.service';
 
 @Component({
   selector: 'app-busca',
@@ -8,6 +10,9 @@ import { PassagensService } from '../../core/services/passagens.service';
 })
 export class BuscaComponent {
   private passagemService = inject(PassagensService);
+  private formBuscaService = inject(FormBuscaService);
+
+  passagens: Passagem[] = [];
 
   ngOnInit() {
     const buscaPadrao = {
@@ -19,6 +24,15 @@ export class BuscaComponent {
       tipo: "Executiva"
     }
 
-    this.passagemService.getPassagens(buscaPadrao).subscribe(res => console.log(res));
+    const busca = this.formBuscaService.formEstaValido ? this.formBuscaService.obterDadosDeBusca() : buscaPadrao;
+    this.passagemService.getPassagens(busca).subscribe(res => {
+      this.passagens = res.resultado;
+    });
+  }
+
+  busca(event: any) {
+    this.passagemService.getPassagens(event).subscribe(res => {
+      this.passagens = res.resultado;
+    });
   }
 }

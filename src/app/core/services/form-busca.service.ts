@@ -1,8 +1,9 @@
 import { inject, Injectable } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { MatChipSelectionChange } from '@angular/material/chips';
+import { DadosBusca, UnidadeFederativa } from '../types/type';
 
 @Injectable({
   providedIn: 'root'
@@ -13,19 +14,56 @@ export class FormBuscaService {
   formBusca!: FormGroup;
 
   constructor() {
+    const somenteIda = new FormControl(false, [Validators.required]);
+    const dataVolta = new FormControl(null, [Validators.required]);
+
     this.formBusca = new FormGroup({
-      somenteIda: new FormControl(false),
-      partida: new FormControl(""),
-      chegada: new FormControl(""),
+      somenteIda,
+      partida: new FormControl("", [Validators.required]),
+      chegada: new FormControl("", [Validators.required]),
+      dataIda: new FormControl(null, [Validators.required]),
+      dataVolta,
       tipo: new FormControl("Econômica"),
       adultos: new FormControl(1),
       criancas: new FormControl(0),
       bebes: new FormControl(0),
     });
+
+    somenteIda.valueChanges.subscribe(somenteIda => {
+      if(somenteIda) {
+        dataVolta.disable();
+        dataVolta.setValidators(null);
+      } else{
+        dataVolta.enable();
+        dataVolta.setValidators([Validators.required]);
+      }
+    })
   }
 
-  getControl(name: string) {
-    return this.formBusca.get(name) as FormControl;
+  getControl<T>(name: string) {
+    return this.formBusca.get(name) as FormControl<T>;
+  }
+
+  obterDadosDeBusca() {
+    const dataIdaControl = this.getControl<Date>('dataIda');
+    const dadosBusca: DadosBusca = {
+      pagina: 1,
+      porPagina: 50,
+      somenteIda: this.getControl<boolean>("somenteIda").value,
+      origemId: this.getControl<UnidadeFederativa>("partida").value.id,
+      destinoId: this.getControl<UnidadeFederativa>("chegada").value.id,
+      tipo: this.getControl<string>("tipo").value,
+      passageirosAdultos: this.getControl<number>("adultos").value,
+      passageirosCriancas: this.getControl<number>("criancas").value,
+      passageirosBebes: this.getControl<number>("bebes").value,
+      dataIda: dataIdaControl.value.toISOString()
+    }
+    const dataVoltaControl = this.getControl<Date>('dataVolta');
+    if (dataVoltaControl.value) {
+      dadosBusca.dataVolta = dataVoltaControl.value.toISOString();
+    }
+
+    return dadosBusca;
   }
 
   alterarValor(evento: MatChipSelectionChange, tipo: string) {
@@ -38,5 +76,9 @@ export class FormBuscaService {
     this.dialog.open(ModalComponent, {
       width: "50%"
     });
+  }
+
+  get formEstaValido() {
+    return this.formBusca.valid;
   }
 }

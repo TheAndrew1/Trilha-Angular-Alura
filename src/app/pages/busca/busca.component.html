@@ -1,9 +1,12 @@
 <div class="busca-page">
-        <app-banner src="assets/imagens/banner-pesquisa.png" alt="" />
-        <app-container>
-                <app-form-busca></app-form-busca>
-                <section class="conteudo">
-                        Filtros, Cards de Recomendados e Cards de Passagens
-                </section>
-        </app-container>
+    <app-banner src="assets/imagens/banner-pesquisa.png" alt="" />
+    <app-container>
+            <app-form-busca (realizarBusca)="busca($event)"></app-form-busca>
+            <section class="conteudo">
+                    Filtros, Cards de Recomendados e Cards de Passagens
+            </section>
+    </app-container>
+    @for(passagem of passagens; track $index) {
+        <app-passagem [passagem]="passagem"></app-passagem>
+    }
 </div>
