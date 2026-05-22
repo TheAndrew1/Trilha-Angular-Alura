@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuscaService } from '../../core/services/form-busca.service';
 
 @Component({
@@ -9,7 +9,9 @@ import { FormBuscaService } from '../../core/services/form-busca.service';
 export class FormBuscaComponent {
   formBuscaService = inject(FormBuscaService);
 
+  @Output() realizarBusca = new EventEmitter();
+
   buscar() {
-    console.log(this.formBuscaService.formBusca.value);
+    this.realizarBusca.emit(this.formBuscaService.formBusca.value);
   }
 }
