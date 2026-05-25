@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormularioService } from '../../core/services/formulario.service';
-import { CadastroService } from '../../core/services/cadastro.service';
 import { PessoaUsuaria } from '../../core/types/type';
 import { Router } from '@angular/router';
+import { CadastroService } from '../services/cadastro.service';
 
 @Component({
   selector: 'app-cadastro',

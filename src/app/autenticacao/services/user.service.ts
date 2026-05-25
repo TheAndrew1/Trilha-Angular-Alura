@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { TokenService } from './token.service';
 import { BehaviorSubject } from 'rxjs';
-import { PessoaUsuaria } from '../types/type';
 import { jwtDecode } from 'jwt-decode';
+import { PessoaUsuaria } from '../../core/types/type';
 
 @Injectable({
   providedIn: 'root'

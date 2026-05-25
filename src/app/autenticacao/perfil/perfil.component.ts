@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { UserService } from '../../core/services/user.service';
 import { Router } from '@angular/router';
 import { PessoaUsuaria } from '../../core/types/type';
-import { CadastroService } from '../../core/services/cadastro.service';
 import { FormGroup } from '@angular/forms';
 import { FormularioService } from '../../core/services/formulario.service';
+import { CadastroService } from '../services/cadastro.service';
+import { UserService } from '../services/user.service';
 
 @Component({
   selector: 'app-perfil',
