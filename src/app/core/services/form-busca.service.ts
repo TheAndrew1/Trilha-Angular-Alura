@@ -21,12 +21,13 @@ export class FormBuscaService {
       somenteIda,
       partida: new FormControl("", [Validators.required]),
       chegada: new FormControl("", [Validators.required]),
-      dataIda: new FormControl(null, [Validators.required]),
-      dataVolta,
       tipo: new FormControl("Econômica"),
       adultos: new FormControl(1),
       criancas: new FormControl(0),
       bebes: new FormControl(0),
+      dataIda: new FormControl(null, [Validators.required]),
+      dataVolta,
+      conexoes: new FormControl(null)
     });
 
     somenteIda.valueChanges.subscribe(somenteIda => {
@@ -59,8 +60,13 @@ export class FormBuscaService {
       dataIda: dataIdaControl.value.toISOString()
     }
     const dataVoltaControl = this.getControl<Date>('dataVolta');
-    if (dataVoltaControl.value) {
+    if(dataVoltaControl.value) {
       dadosBusca.dataVolta = dataVoltaControl.value.toISOString();
+    }
+
+    const conexoesControl = this.getControl<number>("conexoes");
+    if(conexoesControl.value) {
+      dadosBusca.conexoes = conexoesControl.value;
     }
 
     return dadosBusca;

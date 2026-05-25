@@ -1,4 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { FormBuscaService } from '../../../../core/services/form-busca.service';
+
+interface OpcaoDeParada {
+  display: string;
+  value: string;
+}
 
 @Component({
   selector: 'app-paradas',
@@ -6,7 +13,10 @@ import { Component } from '@angular/core';
   styleUrl: './paradas.component.scss'
 })
 export class ParadasComponent {
-  opcoes = [
+  private formBuscaService = inject(FormBuscaService);
+
+  opcaoSelecionada: OpcaoDeParada | null = null;
+  opcoes: OpcaoDeParada[] = [
     {
       display: "Direto",
       value: "0"
@@ -23,5 +33,41 @@ export class ParadasComponent {
       display: "Mais de 2 conexões",
       value: "3"
     },
-  ]
+  ];
+  conexaoControl!: FormControl<number | null>;
+
+  ngOnInit() {
+    this.conexaoControl = this.formBuscaService.getControl<number>("conexoes");
+    this.conexaoControl.valueChanges.subscribe(value => {
+      if(!value) {
+        this.opcaoSelecionada = null;
+      }
+    });
+  }
+
+  alternarParada(opcao: OpcaoDeParada, checked: boolean){
+    if(!checked){
+      this.opcaoSelecionada = null;
+      this.formBuscaService.formBusca.patchValue({
+        conexoes: null
+      });
+      return;
+    }
+    this.opcaoSelecionada = opcao;
+    this.formBuscaService.formBusca.patchValue({
+      conexoes: Number(opcao.value)
+    });
+  }
+
+  paradaSelecionada(opcao: OpcaoDeParada) {
+    return this.opcaoSelecionada == opcao;
+  }
+
+  incluirParada(opcao: OpcaoDeParada) {
+    if(!this.opcaoSelecionada) {
+      return false;
+    } else {
+      return this.opcaoSelecionada.value > opcao.value;
+    }
+  }
 }
