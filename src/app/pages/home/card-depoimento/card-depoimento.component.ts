@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Depoimento } from '../../core/types/type';
+import { Depoimento } from '../../../core/types/type';
 
 @Component({
   selector: 'app-card-depoimento',

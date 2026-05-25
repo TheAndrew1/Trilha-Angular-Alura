@@ -4,8 +4,6 @@ import { FooterComponent } from './footer/footer.component';
 import { BannerComponent } from './banner/banner.component';
 import { CardComponent } from './card/card.component';
 import { ContainerComponent } from './container/container.component';
-import { CardBuscaComponent } from './card-busca/card-busca.component';
-import { CardDepoimentoComponent } from './card-depoimento/card-depoimento.component';
 import { FormBuscaComponent } from './form-busca/form-busca.component';
 import { ModalComponent } from './modal/modal.component';
 import { DropdownUfComponent } from './dropdown-uf/dropdown-uf.component';
@@ -30,8 +28,6 @@ import { ReactiveFormsModule } from "@angular/forms";
         BannerComponent,
         CardComponent,
         ContainerComponent,
-        CardBuscaComponent,
-        CardDepoimentoComponent,
         FormBuscaComponent,
         ModalComponent,
         DropdownUfComponent,
@@ -58,8 +54,6 @@ import { ReactiveFormsModule } from "@angular/forms";
         BannerComponent,
         CardComponent,
         ContainerComponent,
-        CardBuscaComponent,
-        CardDepoimentoComponent,
         FormBuscaComponent,
         ModalComponent,
         DropdownUfComponent,

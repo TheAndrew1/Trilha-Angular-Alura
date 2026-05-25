@@ -14,11 +14,11 @@ import { autenticacaoInterceptor } from './core/interceptors/autenticacao.interc
 import { BuscaComponent } from './pages/busca/busca.component';
 import { SharedModule } from './shared/shared.module';
 import { MaterialModule } from './core/material/material.module';
+import { HomeModule } from './pages/home/home.module';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HomeComponent,
     LoginComponent,
     CadastroComponent,
     PerfilComponent,
@@ -30,7 +30,8 @@ import { MaterialModule } from './core/material/material.module';
     SharedModule,
     HttpClientModule,
     ReactiveFormsModule,
-    MaterialModule
+    MaterialModule,
+    HomeModule
   ],
   providers: [
     provideAnimationsAsync(),
