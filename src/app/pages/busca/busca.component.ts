@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { PassagensService } from '../../core/services/passagens.service';
-import { Passagem } from '../../core/types/type';
+import { DadosBusca, Passagem } from '../../core/types/type';
 import { FormBuscaService } from '../../core/services/form-busca.service';
 
 @Component({
@@ -15,11 +15,11 @@ export class BuscaComponent {
   passagens: Passagem[] = [];
 
   ngOnInit() {
-    const buscaPadrao = {
-      data: new Date().toISOString,
+    const buscaPadrao: DadosBusca = {
+      dataIda: new Date().toISOString(),
       pagina: 1,
       porPagina: 25,
-      somenteida: false,
+      somenteIda: false,
       passageirosAdultos: 1,
       tipo: "Executiva"
     }

@@ -7,7 +7,7 @@ import { FormBuscaService } from '../../../core/services/form-busca.service';
   styleUrl: './filtros-complementares.component.scss'
 })
 export class FiltrosComplementaresComponent {
-  private formBuscaService = inject(FormBuscaService);
+  formBuscaService = inject(FormBuscaService);
 
   @Output() realizarBusca = new EventEmitter();
 
