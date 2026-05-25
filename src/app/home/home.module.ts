@@ -5,6 +5,7 @@ import { SharedModule } from "../shared/shared.module";
 import { HomeComponent } from "./home.component";
 import { CardBuscaComponent } from "./card-busca/card-busca.component";
 import { CardDepoimentoComponent } from "./card-depoimento/card-depoimento.component";
+import { HomeRoutingModule } from "./home-routing.module";
 
 @NgModule({
     declarations: [
@@ -15,7 +16,8 @@ import { CardDepoimentoComponent } from "./card-depoimento/card-depoimento.compo
     imports: [
         CommonModule,
         MaterialModule,
-        SharedModule
+        SharedModule,
+        HomeRoutingModule
     ],
     exports: [
         HomeComponent,

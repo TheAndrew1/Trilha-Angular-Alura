@@ -1,19 +1,19 @@
 <header class="app-header">
     <mat-toolbar>
-        <img routerLink="/" src="assets/imagens/logo.png" alt="Logo da aplicação Jornada">
+        <img routerLink="/home" src="assets/imagens/logo.png" alt="Logo da aplicação Jornada">
         <span class="spacer"></span>
         <div class="links-toolbar">
             <button mat-button>Vender milhas</button>
             <button mat-button>Sobre</button>
             <ng-container *ngIf="user | async as pessoaUsuaria, else login">
-                <a href="/perfil">
+                <a href="auth/perfil">
                     <img src="assets/icones/user.png" alt="Ícone usuário">
                 </a>
                 <button mat-stroked-button (click)="logout()">SAIR</button>
             </ng-container>
             <ng-template #login>
-                <button mat-raised-button routerLink="/cadastro" color="primary">CADASTRE-SE</button>
-                <button mat-stroked-button routerLink="/login">LOGIN</button>
+                <button mat-raised-button routerLink="auth/cadastro" color="primary">CADASTRE-SE</button>
+                <button mat-stroked-button routerLink="auth/login">LOGIN</button>
             </ng-template>
         </div>
     </mat-toolbar>
