@@ -28,7 +28,9 @@ export class FormBuscaService {
       dataIda: new FormControl(null, [Validators.required]),
       dataVolta,
       conexoes: new FormControl(null),
-      companhias: new FormControl(null)
+      companhias: new FormControl(null),
+      precoMin: new FormControl(0),
+      precoMax: new FormControl(5000)
     });
 
     somenteIda.valueChanges.subscribe(somenteIda => {
@@ -68,6 +70,16 @@ export class FormBuscaService {
     const conexoesControl = this.getControl<number>("conexoes");
     if(conexoesControl.value) {
       dadosBusca.conexoes = conexoesControl.value;
+    }
+
+    const precoMinControl = this.getControl<number>("precoMin");
+    if(precoMinControl.value) {
+      dadosBusca.precoMin = precoMinControl.value;
+    }
+
+    const precoMaxControl = this.getControl<number>("precoMax");
+    if(precoMaxControl.value) {
+      dadosBusca.precoMin = precoMaxControl.value;
     }
 
     const companhiasControl = this.getControl<number[]>("companhias");

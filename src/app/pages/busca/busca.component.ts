@@ -27,6 +27,10 @@ export class BuscaComponent {
     const busca = this.formBuscaService.formEstaValido ? this.formBuscaService.obterDadosDeBusca() : buscaPadrao;
     this.passagemService.getPassagens(busca).subscribe(res => {
       this.passagens = res.resultado;
+      this.formBuscaService.formBusca.patchValue({
+        precoMin: res.precoMin,
+        precoMax: res.precoMax
+      })
     });
   }
 
