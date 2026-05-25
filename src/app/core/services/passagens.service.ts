@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { DadosBusca, Resultado } from '../types/type';
+import { DadosBusca, Destaques, Passagem, Resultado } from '../types/type';
 import { take } from 'rxjs';
 
 @Injectable({
@@ -36,5 +36,29 @@ export class PassagensService {
     })
     .join("&");
     return query;
+  }
+
+  obterPassagensDestaques(passagem: Passagem[]): Destaques | undefined {
+    if (!passagem.length) {
+      return undefined;
+    }
+    let ordenadoPorTempo = [...passagem].sort(
+      (a, b) => a.tempoVoo - b.tempoVoo
+    );
+    let ordenadoPorPreco = [...passagem].sort((a, b) => a.total - b.total);
+
+    let maisRapida = ordenadoPorTempo[0];
+    let maisBarata = ordenadoPorPreco[0];
+
+    let ordenadoPorMedia = [...passagem].sort((a, b) => {
+      let pontuacaoA =
+        (a.tempoVoo / maisBarata.tempoVoo + a.total / maisBarata.total) / 2;
+      let pontuacaoB =
+        (b.tempoVoo / maisBarata.total + b.total / maisBarata.total) / 2;
+      return pontuacaoA - pontuacaoB;
+    });
+    let sugerida = ordenadoPorMedia[0];
+
+    return { maisRapida, maisBarata, sugerida };
   }
 }

@@ -39,7 +39,7 @@ export class ParadasComponent {
   ngOnInit() {
     this.conexaoControl = this.formBuscaService.getControl<number>("conexoes");
     this.conexaoControl.valueChanges.subscribe(value => {
-      if(!value) {
+      if(value == null) {
         this.opcaoSelecionada = null;
       }
     });

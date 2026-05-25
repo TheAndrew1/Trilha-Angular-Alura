@@ -47,6 +47,7 @@ import { CompanhiasComponent } from './shared/form-busca/filtros-complementares/
 import { ParadasComponent } from './shared/form-busca/filtros-complementares/paradas/paradas.component';
 import { PrecosComponent } from './shared/form-busca/filtros-complementares/precos/precos.component';
 import { MatSliderModule } from '@angular/material/slider';
+import { PassagemDestaqueComponent } from './shared/passagem-destaque/passagem-destaque.component';
 
 @NgModule({
   declarations: [
@@ -75,7 +76,8 @@ import { MatSliderModule } from '@angular/material/slider';
     LabelComponent,
     CompanhiasComponent,
     ParadasComponent,
-    PrecosComponent
+    PrecosComponent,
+    PassagemDestaqueComponent
   ],
   imports: [
     BrowserModule,

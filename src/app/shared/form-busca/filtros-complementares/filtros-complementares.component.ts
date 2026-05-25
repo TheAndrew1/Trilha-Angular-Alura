@@ -1,5 +1,6 @@
 import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuscaService } from '../../../core/services/form-busca.service';
+import { PassagensService } from '../../../core/services/passagens.service';
 
 @Component({
   selector: 'app-filtros-complementares',
@@ -8,6 +9,7 @@ import { FormBuscaService } from '../../../core/services/form-busca.service';
 })
 export class FiltrosComplementaresComponent {
   formBuscaService = inject(FormBuscaService);
+  private passagemService = inject(PassagensService);
 
   @Output() realizarBusca = new EventEmitter();
 
@@ -21,5 +23,14 @@ export class FiltrosComplementaresComponent {
       })
     }
     this.realizarBusca.emit(this.formBuscaService.obterDadosDeBusca());
+  }
+
+  limparFiltros() {
+    this.formBuscaService.formBusca.patchValue({
+      conexoes: null,
+      companhias: null,
+      precoMin: this.passagemService.precoMin,
+      precoMax: this.passagemService.precoMax
+    })
   }
 }

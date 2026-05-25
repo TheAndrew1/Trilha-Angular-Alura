@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { PassagensService } from '../../core/services/passagens.service';
-import { DadosBusca, Passagem } from '../../core/types/type';
+import { DadosBusca, Destaques, Passagem } from '../../core/types/type';
 import { FormBuscaService } from '../../core/services/form-busca.service';
 
 @Component({
@@ -13,6 +13,7 @@ export class BuscaComponent {
   private formBuscaService = inject(FormBuscaService);
 
   passagens: Passagem[] = [];
+  destaques?: Destaques;
 
   ngOnInit() {
     const buscaPadrao: DadosBusca = {
@@ -30,13 +31,14 @@ export class BuscaComponent {
       this.formBuscaService.formBusca.patchValue({
         precoMin: res.precoMin,
         precoMax: res.precoMax
-      })
+      });
     });
   }
 
   busca(event: any) {
     this.passagemService.getPassagens(event).subscribe(res => {
       this.passagens = res.resultado;
+      this.destaques = this.passagemService.obterPassagensDestaques(this.passagens);
     });
   }
 }
