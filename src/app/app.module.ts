@@ -11,8 +11,7 @@ import { BuscaComponent } from './pages/busca/busca.component';
 import { SharedModule } from './shared/shared.module';
 import { MaterialModule } from './core/material/material.module';
 import { HomeModule } from './home/home.module';
-import { HomeRoutingModule } from './home/home-routing.module';
-import { AutenticacaoRoutingModule } from './autenticacao/autenticacao-routing.module';
+import { ErroModule } from './core/erro/erro.module';
 
 @NgModule({
   declarations: [
@@ -27,8 +26,7 @@ import { AutenticacaoRoutingModule } from './autenticacao/autenticacao-routing.m
     ReactiveFormsModule,
     MaterialModule,
     HomeModule,
-    HomeRoutingModule,
-    AutenticacaoRoutingModule
+    ErroModule
   ],
   providers: [
     provideAnimationsAsync(),
