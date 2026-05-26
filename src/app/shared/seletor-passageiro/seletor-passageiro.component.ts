@@ -17,7 +17,8 @@ export class SeletorPassageiroComponent implements ControlValueAccessor {
   @Input() titulo!: string;
   @Input() subtitulo!: string;
 
-  value: number = 0;
+  value = 0;
+  // eslint-disable-next-line @typescript-eslint/no-empty-function, @typescript-eslint/no-unused-vars
   onChange = (val: number) => {};
   onTouch = () => {};
 

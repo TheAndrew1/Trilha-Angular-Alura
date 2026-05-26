@@ -19,7 +19,7 @@ export class CadastroComponent {
     if(formCadastro?.valid) {
       const novoUsuario = formCadastro.getRawValue() as PessoaUsuaria;
       this.cadastroService.cadastrar(novoUsuario).subscribe({
-        next: response => {
+        next: () => {
           this.router.navigate(["/login"]);
         },
         error: erro => console.log(erro)

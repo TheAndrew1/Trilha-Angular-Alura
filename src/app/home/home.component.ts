@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Depoimento, Promocao } from '../core/types/type';
 import { Router } from '@angular/router';
 import { PromocaoService } from './services/promocao.service';
@@ -9,7 +9,7 @@ import { DepoimentoService } from './services/depoimento.service';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   promocaoService = inject(PromocaoService);
   depoimentoService = inject(DepoimentoService);
   router = inject(Router);
@@ -23,6 +23,6 @@ export class HomeComponent {
   }
 
   navegarParaBusca(event: any) {
-    this.router.navigate(["/busca"])
+    this.router.navigate(["/busca"]);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PessoaUsuaria } from '../../core/types/type';
 import { FormGroup } from '@angular/forms';
@@ -11,7 +11,7 @@ import { UserService } from '../services/user.service';
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.scss'
 })
-export class PerfilComponent {
+export class PerfilComponent implements OnInit {
   private router = inject(Router);
   private userService = inject(UserService);
   private cadastroService = inject(CadastroService);
@@ -19,14 +19,14 @@ export class PerfilComponent {
 
   nome = "";
   cadastro!: PessoaUsuaria;
-  form!: FormGroup<any> | null;
+  form!: FormGroup | null;
 
   ngOnInit() {
     this.cadastroService.buscarCadastro().subscribe(cadastro => {
       this.cadastro = cadastro;
       this.nome = this.cadastro.nome;
       this.carregarFormulario();
-    })
+    });
   }
 
   carregarFormulario() {
@@ -46,7 +46,7 @@ export class PerfilComponent {
 
   deslogar() {
     this.userService.logout();
-    this.router.navigate(["/login"])
+    this.router.navigate(["/login"]);
   }
 
   atualizar() {

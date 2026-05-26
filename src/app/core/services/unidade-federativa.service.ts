@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http';
 export class UnidadeFederativaService {
   private httpClient = inject(HttpClient);
 
-  private apiUrl: string = environment.apiUrl
+  private apiUrl: string = environment.apiUrl;
   private cache$?: Observable<UnidadeFederativa[]>;
 
   listar() : Observable<UnidadeFederativa[]> {

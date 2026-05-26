@@ -4,7 +4,7 @@ import { catchError, throwError } from 'rxjs';
 import { MensagemService } from '../../services/mensagem.service';
 
 export const errosInterceptor: HttpInterceptorFn = (req, next) => {
-  let mensagemService = inject(MensagemService);
+  const mensagemService = inject(MensagemService);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {

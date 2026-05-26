@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { PassagensService } from '../../core/services/passagens.service';
 import { DadosBusca, Destaques, Passagem } from '../../core/types/type';
 import { FormBuscaService } from '../../core/services/form-busca.service';
@@ -8,7 +8,7 @@ import { FormBuscaService } from '../../core/services/form-busca.service';
   templateUrl: './busca.component.html',
   styleUrl: './busca.component.scss'
 })
-export class BuscaComponent {
+export class BuscaComponent implements OnInit {
   private passagemService = inject(PassagensService);
   private formBuscaService = inject(FormBuscaService);
 
@@ -23,7 +23,7 @@ export class BuscaComponent {
       somenteIda: false,
       passageirosAdultos: 1,
       tipo: "Executiva"
-    }
+    };
 
     const busca = this.formBuscaService.formEstaValido ? this.formBuscaService.obterDadosDeBusca() : buscaPadrao;
     this.passagemService.getPassagens(busca).subscribe(res => {

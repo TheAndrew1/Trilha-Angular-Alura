@@ -20,7 +20,7 @@ export class FiltrosComplementaresComponent {
         top: 0,
         left: 0,
         behavior: "smooth"
-      })
+      });
     }
     this.realizarBusca.emit(this.formBuscaService.obterDadosDeBusca());
   }
@@ -31,6 +31,6 @@ export class FiltrosComplementaresComponent {
       companhias: null,
       precoMin: this.passagemService.precoMin,
       precoMax: this.passagemService.precoMax
-    })
+    });
   }
 }

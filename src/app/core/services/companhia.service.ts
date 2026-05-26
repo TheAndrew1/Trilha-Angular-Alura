@@ -12,6 +12,6 @@ export class CompanhiaService {
   private apiUrl: string = environment.apiUrl;
 
   listar() {
-    return this.httpClient.get<Companhia[]>(`${this.apiUrl}/companhias`)
+    return this.httpClient.get<Companhia[]>(`${this.apiUrl}/companhias`);
   }
 }

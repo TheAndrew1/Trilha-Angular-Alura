@@ -21,7 +21,7 @@ export class UserService {
   decodificarJwt() {
     const token = this.tokenService.retornarToken();
     const user = jwtDecode(token) as PessoaUsuaria;
-    this.userSubject.next(user)
+    this.userSubject.next(user);
   }
 
   retornarUser() {
@@ -30,7 +30,7 @@ export class UserService {
 
   salvarToken(token: string) {
     this.tokenService.salvarToken(token);
-    this.decodificarJwt()
+    this.decodificarJwt();
   }
 
   logout() {

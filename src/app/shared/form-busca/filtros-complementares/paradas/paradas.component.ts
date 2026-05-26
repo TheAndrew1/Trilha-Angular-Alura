@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { FormBuscaService } from '../../../../core/services/form-busca.service';
 
@@ -12,7 +12,7 @@ interface OpcaoDeParada {
   templateUrl: './paradas.component.html',
   styleUrl: './paradas.component.scss'
 })
-export class ParadasComponent {
+export class ParadasComponent implements OnInit {
   private formBuscaService = inject(FormBuscaService);
 
   opcaoSelecionada: OpcaoDeParada | null = null;

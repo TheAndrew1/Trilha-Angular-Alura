@@ -10,13 +10,13 @@
     <div class="selecao-categoria">
         <mat-chip-listbox aria-label="Seleção de passagem">
             <mat-chip-option value="Econômica"
-                            [selected]="formBuscaService.formBusca.get('tipo')?.value == 'Econômica'"
+                            [selected]="formBuscaService.formBusca.get('tipo')?.value === 'Econômica'"
                             (selectionChange)="formBuscaService.alterarValor($event, 'Econômica')"
             >
                 Econômica
             </mat-chip-option>
             <mat-chip-option value="Executiva"
-                            [selected]="formBuscaService.formBusca.get('tipo')?.value == 'Executiva'"
+                            [selected]="formBuscaService.formBusca.get('tipo')?.value === 'Executiva'"
                             (selectionChange)="formBuscaService.alterarValor($event, 'Executiva')"
             >
                 Executiva

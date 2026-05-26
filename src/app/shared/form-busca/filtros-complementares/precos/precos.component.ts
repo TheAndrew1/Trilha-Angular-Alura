@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { PassagensService } from '../../../../core/services/passagens.service';
 import { FormBuscaService } from '../../../../core/services/form-busca.service';
 import { FormControl } from '@angular/forms';
@@ -8,7 +8,7 @@ import { FormControl } from '@angular/forms';
   templateUrl: './precos.component.html',
   styleUrl: './precos.component.scss'
 })
-export class PrecosComponent {
+export class PrecosComponent implements OnInit {
   passagemService = inject(PassagensService);
   private formBuscaService = inject(FormBuscaService);
 

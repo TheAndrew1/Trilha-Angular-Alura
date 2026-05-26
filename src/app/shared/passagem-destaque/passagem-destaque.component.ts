@@ -7,7 +7,7 @@ import { Passagem } from '../../core/types/type';
   styleUrl: './passagem-destaque.component.scss'
 })
 export class PassagemDestaqueComponent {
-  @Input() destacadaPor: string = ''
+  @Input() destacadaPor = '';
   @Input() passagem?: Passagem;
-  @Input() variant: 'primary' | 'secondary' | 'default'  = 'primary'
+  @Input() variant: 'primary' | 'secondary' | 'default'  = 'primary';
 }

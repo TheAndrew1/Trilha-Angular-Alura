@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { UnidadeFederativaService } from '../../core/services/unidade-federativa.service';
 import { UnidadeFederativa } from '../../core/types/type';
 import { map, Observable, startWith } from 'rxjs';
@@ -9,7 +9,7 @@ import { FormControl } from '@angular/forms';
   templateUrl: './dropdown-uf.component.html',
   styleUrl: './dropdown-uf.component.scss'
 })
-export class DropdownUfComponent {
+export class DropdownUfComponent implements OnInit {
   ufService = inject(UnidadeFederativaService);
 
   @Input() label!: string;
@@ -29,7 +29,7 @@ export class DropdownUfComponent {
   }
 
   private _filter(value: string | UnidadeFederativa): UnidadeFederativa[] {
-    let nomeUf = typeof value === "string" ? value : value.nome
+    const nomeUf = typeof value === "string" ? value : value.nome;
     const filterValue = nomeUf.toLowerCase();
 
     return this.ufs.filter(option => option.nome.toLowerCase().includes(filterValue));

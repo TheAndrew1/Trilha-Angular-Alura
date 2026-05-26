@@ -41,7 +41,7 @@ export class FormBuscaService {
         dataVolta.enable();
         dataVolta.setValidators([Validators.required]);
       }
-    })
+    });
   }
 
   getControl<T>(name: string) {
@@ -61,7 +61,7 @@ export class FormBuscaService {
       passageirosCriancas: this.getControl<number>("criancas").value,
       passageirosBebes: this.getControl<number>("bebes").value,
       dataIda: dataIdaControl.value.toISOString()
-    }
+    };
     const dataVoltaControl = this.getControl<Date>("dataVolta");
     if(dataVoltaControl.value) {
       dadosBusca.dataVolta = dataVoltaControl.value.toISOString();

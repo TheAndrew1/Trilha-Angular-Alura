@@ -42,22 +42,22 @@ export class PassagensService {
     if (!passagem.length) {
       return undefined;
     }
-    let ordenadoPorTempo = [...passagem].sort(
+    const ordenadoPorTempo = [...passagem].sort(
       (a, b) => a.tempoVoo - b.tempoVoo
     );
-    let ordenadoPorPreco = [...passagem].sort((a, b) => a.total - b.total);
+    const ordenadoPorPreco = [...passagem].sort((a, b) => a.total - b.total);
 
-    let maisRapida = ordenadoPorTempo[0];
-    let maisBarata = ordenadoPorPreco[0];
+    const maisRapida = ordenadoPorTempo[0];
+    const maisBarata = ordenadoPorPreco[0];
 
-    let ordenadoPorMedia = [...passagem].sort((a, b) => {
-      let pontuacaoA =
+    const ordenadoPorMedia = [...passagem].sort((a, b) => {
+      const pontuacaoA =
         (a.tempoVoo / maisBarata.tempoVoo + a.total / maisBarata.total) / 2;
-      let pontuacaoB =
+      const pontuacaoB =
         (b.tempoVoo / maisBarata.total + b.total / maisBarata.total) / 2;
       return pontuacaoA - pontuacaoB;
     });
-    let sugerida = ordenadoPorMedia[0];
+    const sugerida = ordenadoPorMedia[0];
 
     return { maisRapida, maisBarata, sugerida };
   }
