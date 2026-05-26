@@ -15,6 +15,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSliderModule } from '@angular/material/slider';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
     exports: [
@@ -36,7 +37,8 @@ import { MatSliderModule } from '@angular/material/slider';
         MatRadioModule,
         MatDividerModule,
         MatCheckboxModule,
-        MatSliderModule
+        MatSliderModule,
+        MatSnackBarModule
     ]
 })
 export class MaterialModule { }
